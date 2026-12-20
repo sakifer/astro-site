@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Lankan Vedic Astrology — Kendara, Inclusive Porondam &amp; Baby Names</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="config.js"></script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b31;
+      --border: #263354;
+      --gold: #e5b95c;
+      --text: #f3f5fa;
+      --muted: #9aa7c7;
+      --suba: #34d399;
+      --madhyama: #fbbf24;
+      --asuba: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+      background: radial-gradient(circle at top, #172242 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 22px; }
+    header h1 { font-size: 1.9rem; color: var(--gold); margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.93rem; }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #10172b;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f0c973, #c8942d);
+      color: #13110b;
+      border-color: var(--gold);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+    .partner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+    .partner-box {
+      background: #0e162b;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .partner-box h3 { color: var(--gold); font-size: 1rem; margin-bottom: 12px; }
+    .field { margin-bottom: 11px; }
+
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b1120;
+      color: var(--text);
+      font-size: 0.93rem;
+      font-family: inherit;
+    }
+    .btn-primary {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f0c973, #c8942d);
+      color: #13110b;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.93; }
+    .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+    .toggle-btn {
+      background: #1c2847;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-box {
+      background: #0e162b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-box span { font-size: 0.78rem; color: var(--muted); display: block; }
+    .stat-box strong { font-size: 1.06rem; color: var(--gold); margin-top: 4px; display: block; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge-Suba { background: rgba(52, 211, 153, 0.16); color: var(--suba); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .badge-Madhyama { background: rgba(251, 191, 36, 0.16); color: var(--madhyama); border: 1px solid rgba(251, 191, 36, 0.4); }
+    .badge-Asuba { background: rgba(248, 113, 113, 0.16); color: var(--asuba); border: 1px solid rgba(248, 113, 113, 0.4); }
+    .mode-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(229, 185, 92, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .charts-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      justify-items: center;
+    }
+    .chart-wrapper { width: 100%; max-width: 380px; text-align: center; }
+    .chart-wrapper h3 { color: var(--gold); margin-bottom: 10px; font-size: 1.05rem; }
+    svg { width: 100%; height: auto; background: #0d1324; border-radius: 10px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.89rem; }
+    th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--gold); font-size: 0.77rem; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .dasha-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #0e162b;
+      overflow: hidden;
+    }
+    .dasha-item.active-dasha { border-color: var(--gold); background: #17223f; }
+    .dasha-header {
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .dasha-body { padding: 0 16px 14px; border-top: 1px solid var(--border); display: none; }
+    .dasha-body.open { display: block; }
+    .antar-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 6px;
+      font-size: 0.86rem;
+      border-bottom: 1px dashed rgba(38, 51, 84, 0.7);
+    }
+    .antar-row.active-antar { color: var(--gold); font-weight: 700; }
+
+    .syllable-strip { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    .syl-pill {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #0e162b;
+      border: 1px solid var(--border);
+      text-align: center;
+      min-width: 72px;
+    }
+    .syl-pill.syl-G { border-color: var(--gold); }
+    .syl-pill strong { display: block; font-size: 1.1rem; }
+    .syl-pill span { font-size: 0.74rem; color: var(--muted); }
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #1a2542;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--gold); color: var(--gold); }
+
+    .cta-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: linear-gradient(135deg, #1d2746, #141a30);
+      border: 1px solid var(--gold);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .checkbox-row input { width: auto; }
+    .hidden { display: none !important; }
+    .error { color: var(--asuba); margin-top: 10px; font-size: 0.9rem; }
+
+    /* Checkout Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .bank-box {
+      background: #0b1120;
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .btn-whatsapp {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #25d366;
+      color: #072011;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-whatsapp:hover { opacity: 0.92; }
+
+    /* Clean Print / Save-as-PDF Styles */
+    @media print {
+      body { background: #ffffff !important; color: #111111 !important; padding: 0; }
+      .no-print, .tabs, form, .cta-box, .toggle-btn, .modal-backdrop { display: none !important; }
+      .card, .stat-box, .dasha-item {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border: 1px solid #cccccc !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      header h1, h2, h3, th, .stat-box strong { color: #111111 !important; }
+      p, span, td { color: #333333 !important; }
+      svg { background: #ffffff !important; border: 1px solid #222222; }
+      svg text { fill: #111111 !important; }
+      svg rect, svg line { stroke: #111111 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 id="brandTitle">✦ Sri Lankan Vedic Astrology — For Everyone</h1>
+      <p>Instant Swiss Ephemeris Kendara, Vimshottari Dasha, Inclusive 20 Porondam &amp; Sinhala Baby Naming</p>
+    </header>
+
+    <div class="tabs no-print">
+      <button class="tab-btn active" id="tabKendara" onclick="switchTab('kendara')">✦ Kendara &amp; Dasha (කේන්දරය)</button>
+      <button class="tab-btn" id="tabPorondam" onclick="switchTab('porondam')">♥ Inclusive 20 Porondam (පොරොන්දම්)</button>
+      <button class="tab-btn" id="tabBaby" onclick="switchTab('baby')">✿ Baby Naming &amp; Gana (බබාට නමක්)</button>
+    </div>
+
+    <!-- ==================== TAB 1: KENDARA & DASHA ==================== -->
+    <div id="sectionKendara">
+      <div class="card no-print">
+        <form id="birthForm" class="form-grid">
+          <div>
+            <label for="birthDate">Birth Date (උපන් දිනය)</label>
+            <input type="date" id="birthDate" value="1995-05-15" required />
+          </div>
+          <div>
+            <label for="birthTime">Birth Time (උපන් වේලාව)</label>
+            <input type="time" id="birthTime" value="08:30" required />
+          </div>
+          <div>
+            <label for="birthCity">Birth City (උපන් නගරය)</label>
+            <select id="birthCity" class="city-select"></select>
+          </div>
+          <div>
+            <button type="submit" id="kendaraSubmitBtn" class="btn-primary" style="width:100%;">Generate Kendara</button>
+          </div>
+        </form>
+        <div id="kendaraError" class="error"></div>
+      </div>
+
+      <div id="kendaraResults" class="hidden">
+        <div class="summary-grid">
+          <div class="stat-box"><span>Lagna (ලග්නය)</span><strong id="lagnaOut">-</strong></div>
+          <div class="stat-box"><span>Lagna Navamsa (නවාංශකය)</span><strong id="navamsaOut">-</strong></div>
+          <div class="stat-box"><span>Nakshatra (උපන් නැකත)</span><strong id="nakOut">-</strong></div>
+          <div class="stat-box"><span>Current Dasha (වත්මන් දශාව)</span><strong id="currDashaOut">-</strong></div>
+        </div>
+
+        <div class="card">
+          <div class="charts-header">
+            <h2 style="font-size: 1.1rem;">Traditional Sri Lankan Charts (* = Retrograde / වක්‍ර)</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="langToggle" class="toggle-btn">Switch to English Symbols</button>
+              <button type="button" class="toggle-btn" onclick="window.print()">Print / Save Free PDF</button>
+            </div>
+          </div>
+          <div class="charts-grid">
+            <div class="chart-wrapper"><h3>ලග්න කේන්දරය (Rasi D-1)</h3><div id="rasiSvg"></div></div>
+            <div class="chart-wrapper"><h3>නවාංශකය (Navamsa D-9)</h3><div id="navamsaSvg"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size: 1.1rem; margin-bottom: 10px;">Planetary Positions (ග්‍රහ පිහිටීම්)</h2>
+          <table>
+            <thead><tr><th>Planet</th><th>Rasi (D-1)</th><th>Degree</th><th>House</th><th>Navamsa (D-9)</th></tr></thead>
+            <tbody id="planetTable"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="charts-header">
+            <div>
+              <h2 style="font-size: 1.1rem;">Vimshottari Dasha Timeline (විංශෝත්තරී මහ දශා / අන්තර් දශා)</h2>
+              <p id="dashaBalanceNote" style="color: var(--muted); font-size: 0.85rem; margin-top: 4px;"></p>
+            </div>
+          </div>
+          <div id="dashaTimeline"></div>
+        </div>
+
+        <div class="card cta-box no-print">
+          <div>
+            <h3 style="color: var(--gold); margin-bottom: 4px;">Get Your Full 10-Year Life, Career &amp; Remedy PDF Report</h3>
+            <p style="color: var(--muted); font-size: 0.9rem;">Detailed Sinhala or English reading based on your exact chart &amp; Dasha — delivered to WhatsApp fast.</p>
+          </div>
+          <button type="button" class="btn-primary" onclick="openCheckout('kendara')">
+            Order Full Horoscope — LKR <span class="price-kendara">1,500</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: INCLUSIVE PORONDAM ==================== -->
+    <div id="sectionPorondam" class="hidden">
+      <div class="card no-print">
+        <form id="porondamForm">
+          <div class="partner-grid">
+            <div class="partner-box">
+              <h3>Partner 1 Details</h3>
+              <div class="field"><label>Name (Optional)</label><input type="text" id="p1Name" placeholder="e.g., Alex" /></div>
+              <div class="field">
+                <label>Gender Identity</label>
+                <select id="p1Gender">
+                  <option value="female">Female (ස්ත්‍රී)</option>
+                  <option value="male">Male (පුරුෂ)</option>
+                  <option value="non-binary">Non-Binary / Gender-Diverse</option>
+                  <option value="other">Prefer Not to Specify</option>
+                </select>
+              </div>
+              <div class="field"><label>Birth Date</label><input type="date" id="p1Date" value="1995-05-15" required /></div>
+              <div class="field"><label>Birth Time</label><input type="time" id="p1Time" value="08:30" required /></div>
+              <div class="field"><label>Birth City</label><select id="p1City" class="city-select"></select></div>
+            </div>
+
+            <div class="partner-box">
+              <h3>Partner 2 Details</h3>
+              <div class="field"><label>Name (Optional)</label><input type="text" id="p2Name" placeholder="e.g., Sam" /></div>
+              <div class="field">
+                <label>Gender Identity</label>
+                <select id="p2Gender">
+                  <option value="male">Male (පුරුෂ)</option>
+                  <option value="female">Female (ස්ත්‍රී)</option>
+                  <option value="non-binary">Non-Binary / Gender-Diverse</option>
+                  <option value="other">Prefer Not to Specify</option>
+                </select>
+              </div>
+              <div class="field"><label>Birth Date</label><input type="date" id="p2Date" value="1994-11-20" required /></div>
+              <div class="field"><label>Birth Time</label><input type="time" id="p2Time" value="14:15" required /></div>
+              <div class="field"><label>Birth City</label><select id="p2City" class="city-select"></select></div>
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="forceInclusive" />
+            Use Equal/Mutual Scoring even for Male–Female couples (automatically enabled for Same-Sex &amp; Non-Binary couples)
+          </label>
+
+          <button type="submit" id="porondamSubmitBtn" class="btn-primary">Check 20 Porondam &amp; Kuja Dosha</button>
+          <div id="porondamError" class="error"></div>
+        </form>
+      </div>
+
+      <div id="porondamResults" class="hidden">
+        <div class="card">
+          <div class="charts-header">
+            <span class="mode-pill" id="pModeBadge" style="margin-bottom:0;">-</span>
+            <button type="button" class="toggle-btn" onclick="window.print()">Print / Save Free Summary</button>
+          </div>
+          <div class="summary-grid" style="margin-bottom: 14px;">
+            <div class="stat-box"><span>20-Porondam Score</span><strong id="pScoreOut">-</strong></div>
+            <div class="stat-box"><span>Overall Verdict</span><strong id="pVerdictOut">-</strong></div>
+            <div class="stat-box"><span>Kuja Dosha Check</span><strong id="pKujaOut">-</strong></div>
+          </div>
+          <p id="pKujaDetail" style="color: var(--muted); font-size: 0.92rem;"></p>
+        </div>
+
+        <div class="summary-grid">
+          <div class="stat-box"><span id="p1CardTitle">Partner 1</span><strong id="p1Summary">-</strong></div>
+          <div class="stat-box"><span id="p2CardTitle">Partner 2</span><strong id="p2Summary">-</strong></div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size: 1.1rem; margin-bottom: 10px;">Complete 20 Porondam Breakdown (විසි පොරොන්දම් විග්‍රහය)</h2>
+          <table>
+            <thead><tr><th>#</th><th>Factor</th><th>Sinhala</th><th>Result</th><th>Score</th><th>Details</th></tr></thead>
+            <tbody id="porondamTable"></tbody>
+          </table>
+        </div>
+
+        <div class="card cta-box no-print">
+          <div>
+            <h3 style="color: var(--gold); margin-bottom: 4px;">Order Platinum Compatibility, Dosha &amp; Remedy PDF</h3>
+            <p style="color: var(--muted); font-size: 0.9rem;">Private, judgment-free deep analysis covering Dasha overlap, planetary remedies &amp; auspicious dates.</p>
+          </div>
+          <button type="button" class="btn-primary" onclick="openCheckout('porondam')">
+            Order Platinum Report — LKR <span class="price-porondam">2,000</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: BABY NAMING & GANA ==================== -->
+    <div id="sectionBaby" class="hidden">
+      <div class="card no-print">
+        <h2 style="font-size: 1.12rem; color: var(--gold); margin-bottom: 14px;">1. Find Baby's Auspicious Letters (උපන් නැකතට සුබ අකුරු)</h2>
+        <form id="babyForm" class="form-grid">
+          <div>
+            <label for="babyDate">Baby Birth Date</label>
+            <input type="date" id="babyDate" value="2026-12-20" required />
+          </div>
+          <div>
+            <label for="babyTime">Baby Birth Time</label>
+            <input type="time" id="babyTime" value="09:15" required />
+          </div>
+          <div>
+            <label for="babyCity">Birth City</label>
+            <select id="babyCity" class="city-select"></select>
+          </div>
+          <div>
+            <button type="submit" id="babySubmitBtn" class="btn-primary" style="width:100%;">Find Suba Akshara</button>
+          </div>
+        </form>
+        <div id="babyError" class="error"></div>
+      </div>
+
+      <div id="babyResults" class="hidden">
+        <div class="summary-grid">
+          <div class="stat-box"><span>Nakshatra &amp; Pada</span><strong id="bNakOut">-</strong></div>
+          <div class="stat-box"><span>Primary Starting Sound (පාද අකුර)</span><strong id="bPrimaryLetter">-</strong></div>
+          <div class="stat-box"><span>All Nakshatra Sounds</span><strong id="bAllLetters">-</strong></div>
+          <div class="stat-box"><span>Lagna &amp; Moon Rasi</span><strong id="bRasiOut">-</strong></div>
+        </div>
+
+        <div class="card">
+          <div class="charts-header">
+            <h3 style="font-size: 1.05rem; color: var(--gold);">Matching Gana-Verified Name Ideas</h3>
+            <select id="babyGenderFilter" style="width: auto; padding: 6px 12px;" onchange="renderBabyNames()">
+              <option value="all">All Styles</option>
+              <option value="girl">Girl Names</option>
+              <option value="boy">Boy Names</option>
+              <option value="neutral">Gender-Neutral / Unisex</option>
+            </select>
+          </div>
+          <table>
+            <thead><tr><th>Sinhala</th><th>English</th><th>Style</th><th>Gana (ගණය)</th><th>Status</th><th>Meaning</th></tr></thead>
+            <tbody id="babyNamesTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size: 1.12rem; color: var(--gold); margin-bottom: 6px;">2. Instant Sinhala Name Gana Checker (නමක ගණ පරීක්ෂාව)</h2>
+        <p style="color: var(--muted); font-size: 0.87rem; margin-bottom: 14px;">
+          Type any Sinhala Unicode name (3+ syllables) to check its exact Laghu/Guru syllables and Ashta Gana result.
+        </p>
+        <form id="ganaForm" style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <input type="text" id="ganaInput" placeholder="e.g., චාමර, දේවානී, තරංගා, ලක්මාලී" style="flex: 1; min-width: 220px;" required />
+          <button type="submit" class="btn-primary">Check Gana (ගණ බලන්න)</button>
+        </form>
+        <div class="quick-chips">
+          <span style="font-size: 0.8rem; color: var(--muted); align-self: center;">Quick test:</span>
+          <span class="chip" onclick="testGana('ලක්මාලී')">ලක්මාලී (භූමි)</span>
+          <span class="chip" onclick="testGana('සඳුනි')">සඳුනි (දේව)</span>
+          <span class="chip" onclick="testGana('චාමර')">චාමර (චන්ද්‍ර)</span>
+          <span class="chip" onclick="testGana('තරංගා')">තරංගා (ජල)</span>
+          <span class="chip" onclick="testGana('කවිනී')">කවිනී (වායු)</span>
+          <span class="chip" onclick="testGana('ආකාශි')">ආකාශි (ආකාශ)</span>
+        </div>
+        <div id="ganaError" class="error"></div>
+
+        <div id="ganaOutput" class="hidden" style="margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <h3 id="gNameTitle" style="font-size: 1.25rem; color: var(--gold);"></h3>
+              <p id="gPatternText" style="color: var(--muted); font-size: 0.86rem; margin-top: 3px;"></p>
+            </div>
+            <span id="gStatusBadge" class="badge"></span>
+          </div>
+          <div id="gSyllables" class="syllable-strip"></div>
+          <div class="summary-grid" style="margin-bottom: 0;">
+            <div class="stat-box"><span>Detected Gana</span><strong id="gGanaName">-</strong></div>
+            <div class="stat-box"><span>Ruling Planet</span><strong id="gPlanet">-</strong></div>
+            <div class="stat-box"><span>Traditional Effect</span><strong id="gEffect" style="font-size: 0.92rem;">-</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card cta-box no-print">
+        <div>
+          <h3 style="color: var(--gold); margin-bottom: 4px;">Want a Custom 25-Name Gana &amp; Birth Chart Naming Pack?</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">Hand-curated modern &amp; traditional Sinhala names checked against Nakshatra, Gana &amp; family surname.</p>
+        </div>
+        <button type="button" class="btn-primary" onclick="openCheckout('baby')">
+          Order Baby Naming Pack — LKR <span class="price-baby">1,500</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT MODAL ==================== -->
+  <div id="checkoutModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle" style="color: var(--gold); font-size: 1.2rem;">Order Report</h2>
+          <p id="modalOrderId" style="color: var(--muted); font-size: 0.82rem;"></p>
+        </div>
+        <button type="button" class="close-btn" onclick="closeCheckout()">&times;</button>
+      </div>
+
+      <div class="bank-box">
+        <strong style="color: var(--gold);">Step 1: Transfer LKR <span id="modalPrice"></span> via Bank / LankaQR</strong><br />
+        Bank: <span id="bankNameOut"></span><br />
+        Account Name: <span id="bankAccNameOut"></span><br />
+        Account No: <strong id="bankAccNoOut" style="color: var(--text);"></strong>
+        <button type="button" class="toggle-btn" style="padding: 3px 8px; margin-left: 6px; font-size: 0.75rem;" onclick="copyAccount()">Copy</button><br />
+        Branch: <span id="bankBranchOut"></span>
+      </div>
+
+      <div class="field">
+        <label>Your Name</label>
+        <input type="text" id="custName" placeholder="Enter your name" required />
+      </div>
+      <div class="field">
+        <label>Preferred Report Language</label>
+        <select id="custLang">
+          <option value="Sinhala (සිංහල)">Sinhala (සිංහල)</option>
+          <option value="English">English</option>
+          <option value="Bilingual (Sinhala + English)">Bilingual (Sinhala + English)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Specific Questions (Optional — e.g., Career, Marriage, Migration, Surname)</label>
+        <textarea id="custNotes" rows="2" placeholder="Any specific questions you want answered in your report..."></textarea>
+      </div>
+
+      <button type="button" class="btn-whatsapp" onclick="sendWhatsAppOrder()">
+        Step 2: Send Payment Slip on WhatsApp →
+      </button>
+      <p style="color: var(--muted); font-size: 0.78rem; margin-top: 8px; text-align: center;">
+        Your calculated birth chart details &amp; Order ID will be pre-filled automatically.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Auto-switch between local Uvicorn and live Render URL
+    const isLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname) || window.location.protocol === "file:";
+    const API_BASE = isLocal ? "http://127.0.0.1:8000" : SITE_CONFIG.LIVE_API_URL.replace(/\/$/, "");
+
+    // Populate brand & prices from config.js
+    document.getElementById("brandTitle").textContent = `✦ ${SITE_CONFIG.BRAND_NAME} — Sri Lankan Astrology`;
+    document.querySelectorAll(".price-kendara").forEach(el => el.textContent = SITE_CONFIG.PRICES.kendara.toLocaleString());
+    document.querySelectorAll(".price-porondam").forEach(el => el.textContent = SITE_CONFIG.PRICES.porondam.toLocaleString());
+    document.querySelectorAll(".price-baby").forEach(el => el.textContent = SITE_CONFIG.PRICES.baby.toLocaleString());
+
+    const CITIES = [
+      ["Colombo (කොළඹ)", "6.9271,79.8612"],
+      ["Kandy (මහනුවර)", "7.2906,80.6337"],
+      ["Galle (ගාල්ල)", "6.0535,80.2210"],
+      ["Gampaha (ගම්පහ)", "7.0840,80.0098"],
+      ["Matara (මාතර)", "5.9549,80.5550"],
+      ["Kurunegala (කුරුණෑගල)", "7.4863,80.3647"],
+      ["Negombo (මීගමුව)", "7.2008,79.8737"],
+      ["Ratnapura (රත්නපුර)", "6.6828,80.3992"],
+      ["Anuradhapura (අනුරාධපුරය)", "8.3114,80.4037"],
+      ["Jaffna (යාපනය)", "9.6615,80.0255"],
+      ["Badulla (බදුල්ල)", "6.9934,81.0550"],
+      ["Trincomalee (ත්‍රිකුණාමලය)", "8.5874,81.2152"],
+    ];
+
+    document.querySelectorAll(".city-select").forEach(sel => {
+      sel.innerHTML = CITIES.map(([label, val]) => `<option value="${val}">${label}</option>`).join("");
+    });
+
+    function switchTab(tab) {
+      ["kendara", "porondam", "baby"].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById(`section${cap}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`tab${cap}`).classList.toggle("active", t === tab);
+      });
+    }
+
+    function setLoading(btnId, isLoading, defaultText) {
+      const btn = document.getElementById(btnId);
+      btn.disabled = isLoading;
+      btn.textContent = isLoading ? "Calculating... (please wait)" : defaultText;
+    }
+
+    // ==================== KENDARA & DASHA ====================
+    let currentData = null;
+    let lastPorondamData = null;
+    let babyData = null;
+    let useSinhala = true;
+
+    const HOUSE_COORDS = {
+      "1": [180, 60], "2": [82, 38], "3": [38, 84], "4": [60, 180],
+      "5": [38, 276], "6": [82, 322], "7": [180, 300], "8": [278, 322],
+      "9": [322, 276], "10": [300, 180], "11": [322, 84], "12": [278, 38],
+    };
+
+    function renderSriLankanChart(houses, centerTitle, centerSub) {
+      let texts = "";
+      for (let h = 1; h <= 12; h++) {
+        const items = houses[String(h)] || [];
+        const [cx, cy] = HOUSE_COORDS[String(h)];
+        const labels = items.map(item => useSinhala ? item.si : item.en);
+        const rows = [];
+        for (let i = 0; i < labels.length; i += 2) rows.push(labels.slice(i, i + 2).join("  "));
+        const lineHeight = 18;
+        const startY = cy - ((rows.length - 1) * lineHeight) / 2;
+        rows.forEach((rowText, idx) => {
+          const isLagna = h === 1 && idx === 0;
+          texts += `<text x="${cx}" y="${startY + idx * lineHeight}" text-anchor="middle" dominant-baseline="middle"
+            fill="${isLagna ? '#e5b95c' : '#f3f5fa'}" font-size="14" font-weight="600">${rowText}</text>`;
+        });
+      }
+      return `
+        <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="352" height="352" fill="none" stroke="#e5b95c" stroke-width="2.5"/>
+          <line x1="120" y1="4" x2="120" y2="356" stroke="#c8942d" stroke-width="1.5"/>
+          <line x1="240" y1="4" x2="240" y2="356" stroke="#c8942d" stroke-width="1.5"/>
+          <line x1="4" y1="120" x2="356" y2="120" stroke="#c8942d" stroke-width="1.5"/>
+          <line x1="4" y1="240" x2="356" y2="240" stroke="#c8942d" stroke-width="1.5"/>
+          <line x1="4" y1="4" x2="120" y2="120" stroke="#c8942d" stroke-width="1.5"/>
+          <line x1="356" y1="4" x2="240" y2="120" stroke="#c8942d" stroke-width="1.5"/>
+          <line x1="4" y1="356" x2="120" y2="240" stroke="#c8942d" stroke-width="1.5"/>
+          <line x1="356" y1="356" x2="240" y2="240" stroke="#c8942d" stroke-width="1.5"/>
+          <text x="180" y="172" text-anchor="middle" fill="#e5b95c" font-size="15" font-weight="700">${centerTitle}</text>
+          <text x="180" y="196" text-anchor="middle" fill="#9aa7c7" font-size="12">${centerSub}</text>
+          ${texts}
+        </svg>
+      `;
+    }
+
+    function updateChartsUI() {
+      if (!currentData) return;
+      document.getElementById("rasiSvg").innerHTML = renderSriLankanChart(
+        currentData.rasi_houses,
+        useSinhala ? "ලග්න කේන්දරය" : "Rasi (D-1)",
+        useSinhala ? currentData.lagna.rasi[1] : currentData.lagna.rasi[0]
+      );
+      document.getElementById("navamsaSvg").innerHTML = renderSriLankanChart(
+        currentData.navamsa_houses,
+        useSinhala ? "නවාංශකය" : "Navamsa (D-9)",
+        useSinhala ? currentData.lagna.navamsa[1] : currentData.lagna.navamsa[0]
+      );
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      useSinhala = !useSinhala;
+      document.getElementById("langToggle").textContent = useSinhala
+        ? "Switch to English Symbols" : "සිංහල අකුරු වලට මාරු කරන්න";
+      updateChartsUI();
+    });
+
+    function toggleDasha(idx) {
+      document.getElementById(`dashaBody_${idx}`).classList.toggle("open");
+    }
+
+    document.getElementById("birthForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      document.getElementById("kendaraError").textContent = "";
+      setLoading("kendaraSubmitBtn", true, "Generate Kendara");
+
+      const [year, month, day] = document.getElementById("birthDate").value.split("-").map(Number);
+      const [hour, minute] = document.getElementById("birthTime").value.split(":").map(Number);
+      const [lat, lon] = document.getElementById("birthCity").value.split(",").map(Number);
+
+      try {
+        const res = await fetch(`${API_BASE}/api/kendara`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ year, month, day, hour, minute, lat, lon }),
+        });
+        if (!res.ok) throw new Error();
+        currentData = await res.json();
+
+        document.getElementById("lagnaOut").textContent = `${currentData.lagna.rasi[1]} (${currentData.lagna.rasi[0]}) ${currentData.lagna.degree}`;
+        document.getElementById("navamsaOut").textContent = `${currentData.lagna.navamsa[1]} (${currentData.lagna.navamsa[0]})`;
+        document.getElementById("nakOut").textContent = `${currentData.nakshatra.name_si} (${currentData.nakshatra.name_en}) — Pada ${currentData.nakshatra.pada}`;
+
+        const d = currentData.dasha;
+        const currM = d.current_mahadasha;
+        const currA = d.current_antardasha;
+        document.getElementById("currDashaOut").textContent = currM
+          ? `${currM.lord_en} / ${currA ? currA.lord_en : "-"}`
+          : d.birth_dasha_lord;
+
+        document.getElementById("dashaBalanceNote").textContent =
+          `Birth Balance (උපන් දශා ශේෂය): ${d.birth_dasha_lord} — ${d.birth_balance} remaining at birth. Click any Mahadasha to view Antardashas.`;
+
+        document.getElementById("dashaTimeline").innerHTML = d.timeline.map((m, idx) => `
+          <div class="dasha-item ${m.is_current ? 'active-dasha' : ''}">
+            <div class="dasha-header" onclick="toggleDasha(${idx})">
+              <div>
+                <strong>${m.lord_en} Mahadasha (${m.lord_si} මහ දශාව)</strong>
+                ${m.is_current ? '<span class="badge badge-Suba" style="margin-left:8px;">ACTIVE NOW</span>' : ''}
+              </div>
+              <span style="color: var(--muted); font-size: 0.86rem;">${m.start} → ${m.end} ▾</span>
+            </div>
+            <div id="dashaBody_${idx}" class="dasha-body ${m.is_current ? 'open' : ''}">
+              ${m.antardashas.map(a => `
+                <div class="antar-row ${a.is_current ? 'active-antar' : ''}">
+                  <span>${m.lord_en} – ${a.lord_en} (${a.lord_si} අන්තර් දශාව) ${a.is_current ? '✦ NOW' : ''}</span>
+                  <span>${a.start} → ${a.end}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+
+        document.getElementById("planetTable").innerHTML = currentData.planets.map(p => `
+          <tr><td>${p.name}</td><td>${p.rasi[1]} (${p.rasi[0]})</td><td>${p.degree}</td><td>${p.house}</td><td>${p.navamsa[1]} (${p.navamsa[0]})</td></tr>
+        `).join("");
+
+        updateChartsUI();
+        document.getElementById("kendaraResults").classList.remove("hidden");
+      } catch {
+        document.getElementById("kendaraError").textContent = "Server could not be reached. If using free hosting, wait 30 seconds and click Generate again.";
+      } finally {
+        setLoading("kendaraSubmitBtn", false, "Generate Kendara");
+      }
+    });
+
+    // ==================== PORONDAM ====================
+    function readPartner(prefix) {
+      const [year, month, day] = document.getElementById(`${prefix}Date`).value.split("-").map(Number);
+      const [hour, minute] = document.getElementById(`${prefix}Time`).value.split(":").map(Number);
+      const [lat, lon] = document.getElementById(`${prefix}City`).value.split(",").map(Number);
+      return {
+        name: document.getElementById(`${prefix}Name`).value.trim(),
+        gender: document.getElementById(`${prefix}Gender`).value,
+        year, month, day, hour, minute, lat, lon,
+      };
+    }
+
+    document.getElementById("porondamForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      document.getElementById("porondamError").textContent = "";
+      setLoading("porondamSubmitBtn", true, "Check 20 Porondam & Kuja Dosha");
+
+      try {
+        const res = await fetch(`${API_BASE}/api/porondam`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            partner1: readPartner("p1"),
+            partner2: readPartner("p2"),
+            force_inclusive: document.getElementById("forceInclusive").checked,
+          }),
+        });
+        if (!res.ok) throw new Error();
+        lastPorondamData = await res.json();
+        const data = lastPorondamData;
+
+        document.getElementById("pModeBadge").textContent = `Active Engine: ${data.mode_label}`;
+        document.getElementById("pScoreOut").textContent = `${data.total_score} / ${data.max_score} (${data.percentage}%)`;
+        document.getElementById("pVerdictOut").textContent = data.overall_verdict;
+        document.getElementById("pKujaOut").innerHTML = `<span class="badge badge-${data.kuja_summary.status}">${data.kuja_summary.status}</span>`;
+        document.getElementById("pKujaDetail").textContent = data.kuja_summary.verdict;
+
+        document.getElementById("p1CardTitle").textContent = `${data.partner1.name} (${data.partner1.gender})`;
+        document.getElementById("p1Summary").textContent =
+          `${data.partner1.lagna[0]} Lagna • ${data.partner1.moon_rasi[0]} Moon • ${data.partner1.nakshatra.name_en} • Kuja: ${data.partner1.kuja.severity}`;
+        document.getElementById("p2CardTitle").textContent = `${data.partner2.name} (${data.partner2.gender})`;
+        document.getElementById("p2Summary").textContent =
+          `${data.partner2.lagna[0]} Lagna • ${data.partner2.moon_rasi[0]} Moon • ${data.partner2.nakshatra.name_en} • Kuja: ${data.partner2.kuja.severity}`;
+
+        document.getElementById("porondamTable").innerHTML = data.factors.map(f => `
+          <tr>
+            <td>${f.no}</td>
+            <td><strong>${f.name_en}</strong></td>
+            <td>${f.name_si}</td>
+            <td><span class="badge badge-${f.status}">${f.status}</span></td>
+            <td>${f.score} / 1</td>
+            <td style="color: var(--muted);">${f.detail}</td>
+          </tr>
+        `).join("");
+        document.getElementById("porondamResults").classList.remove("hidden");
+      } catch {
+        document.getElementById("porondamError").textContent = "Server could not be reached. Please retry in a few seconds.";
+      } finally {
+        setLoading("porondamSubmitBtn", false, "Check 20 Porondam & Kuja Dosha");
+      }
+    });
+
+    // ==================== BABY NAMING & GANA ====================
+    function renderBabyNames() {
+      if (!babyData) return;
+      const filter = document.getElementById("babyGenderFilter").value;
+      const list = babyData.recommended_names.length > 0 ? babyData.recommended_names : babyData.sample_suba_names;
+      const filtered = filter === "all" ? list : list.filter(n => n.gender === filter);
+
+      const tbody = document.getElementById("babyNamesTable");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color: var(--muted);">No starter names in this filter yet — use the Gana Checker below to test any custom Sinhala name!</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(n => `
+        <tr>
+          <td><strong style="color: var(--gold); cursor: pointer;" onclick="testGana('${n.si}')">${n.si}</strong></td>
+          <td>${n.en}</td>
+          <td style="text-transform: capitalize;">${n.gender}</td>
+          <td>${n.gana_si}</td>
+          <td><span class="badge badge-${n.gana_status}">${n.gana_status}</span></td>
+          <td style="color: var(--muted);">${n.meaning}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("babyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      document.getElementById("babyError").textContent = "";
+      setLoading("babySubmitBtn", true, "Find Suba Akshara");
+
+      const [year, month, day] = document.getElementById("babyDate").value.split("-").map(Number);
+      const [hour, minute] = document.getElementById("babyTime").value.split(":").map(Number);
+      const [lat, lon] = document.getElementById("babyCity").value.split(",").map(Number);
+
+      try {
+        const res = await fetch(`${API_BASE}/api/baby-naming`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ year, month, day, hour, minute, lat, lon }),
+        });
+        if (!res.ok) throw new Error();
+        babyData = await res.json();
+
+        document.getElementById("bNakOut").textContent = `${babyData.nakshatra.name_si} (${babyData.nakshatra.name_en}) — Pada ${babyData.nakshatra.pada}`;
+        document.getElementById("bPrimaryLetter").textContent = babyData.nakshatra.baby_letter;
+        document.getElementById("bAllLetters").textContent = babyData.nakshatra.all_letters.join(" • ");
+        document.getElementById("bRasiOut").textContent = `${babyData.lagna[0]} Lagna / ${babyData.moon_rasi[0]} Moon`;
+
+        renderBabyNames();
+        document.getElementById("babyResults").classList.remove("hidden");
+      } catch {
+        document.getElementById("babyError").textContent = "Server could not be reached. Please retry in a few seconds.";
+      } finally {
+        setLoading("babySubmitBtn", false, "Find Suba Akshara");
+      }
+    });
+
+    async function runGanaCheck(nameText) {
+      document.getElementById("ganaError").textContent = "";
+      try {
+        const res = await fetch(`${API_BASE}/api/check-gana`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name_sinhala: nameText }),
+        });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        if (!data.valid) {
+          document.getElementById("ganaOutput").classList.add("hidden");
+          document.getElementById("ganaError").textContent = data.error;
+          return;
+        }
+        document.getElementById("gNameTitle").textContent = data.name;
+        document.getElementById("gPatternText").textContent = `First 3 syllables pattern: ${data.pattern} (${data.pattern_sinhala})`;
+        const badge = document.getElementById("gStatusBadge");
+        badge.className = `badge badge-${data.gana.status}`;
+        badge.textContent = data.gana.status === "Suba" ? "✦ SUBA (සුබ ගණයකි)" : "⚠ ASUBA (අසුබ ගණයකි)";
+        document.getElementById("gSyllables").innerHTML = data.syllables.map((s, idx) => `
+          <div class="syl-pill syl-${s.weight}" style="${idx >= 3 ? 'opacity:0.55;' : ''}">
+            <strong>${s.text}</strong>
+            <span>${s.weight === 'G' ? 'ගුරු (G)' : 'ලඝු (L)'} ${idx < 3 ? '#' + (idx + 1) : ''}</span>
+          </div>
+        `).join("");
+        document.getElementById("gGanaName").textContent = `${data.gana.name_si} — ${data.gana.name_en}`;
+        document.getElementById("gPlanet").textContent = data.gana.planet;
+        document.getElementById("gEffect").textContent = data.gana.effect;
+        document.getElementById("ganaOutput").classList.remove("hidden");
+      } catch {
+        document.getElementById("ganaError").textContent = "Could not check Gana right now. Please retry.";
+      }
+    }
+
+    function testGana(sampleName) {
+      document.getElementById("ganaInput").value = sampleName;
+      runGanaCheck(sampleName);
+    }
+
+    document.getElementById("ganaForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      runGanaCheck(document.getElementById("ganaInput").value);
+    });
+
+    // ==================== CHECKOUT & WHATSAPP ORDER MODAL ====================
+    let activeOrderType = "kendara";
+    let activeOrderRef = "";
+
+    const SERVICE_TITLES = {
+      kendara: "Full Life, Dasha & Remedy PDF Report",
+      porondam: "Platinum Inclusive Porondam & Dosha PDF Report",
+      baby: "Custom 25-Name Gana & Birth Chart Naming Pack",
+    };
+
+    function openCheckout(type) {
+      activeOrderType = type;
+      activeOrderRef = `AST-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      document.getElementById("modalTitle").textContent = SERVICE_TITLES[type];
+      document.getElementById("modalOrderId").textContent = `Order Ref: ${activeOrderRef}`;
+      document.getElementById("modalPrice").textContent = SITE_CONFIG.PRICES[type].toLocaleString();
+      document.getElementById("bankNameOut").textContent = SITE_CONFIG.BANK_NAME;
+      document.getElementById("bankAccNameOut").textContent = SITE_CONFIG.ACCOUNT_NAME;
+      document.getElementById("bankAccNoOut").textContent = SITE_CONFIG.ACCOUNT_NUMBER;
+      document.getElementById("bankBranchOut").textContent = SITE_CONFIG.BANK_BRANCH;
+
+      document.getElementById("checkoutModal").classList.remove("hidden");
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkoutModal").classList.add("hidden");
+    }
+
+    function copyAccount() {
+      navigator.clipboard.writeText(SITE_CONFIG.ACCOUNT_NUMBER);
+      alert("Account number copied!");
+    }
+
+    function sendWhatsAppOrder() {
+      const custName = document.getElementById("custName").value.trim() || "Customer";
+      const lang = document.getElementById("custLang").value;
+      const notes = document.getElementById("custNotes").value.trim() || "None";
+
+      let detailsBlock = "";
+      if (activeOrderType === "kendara") {
+        const d = document.getElementById("birthDate").value;
+        const t = document.getElementById("birthTime").value;
+        const c = document.getElementById("birthCity").selectedOptions[0].text;
+        const lagna = currentData ? `${currentData.lagna.rasi[0]} (${currentData.nakshatra.name_en})` : "Pending";
+        detailsBlock = `Birth: ${d} at ${t}, ${c}\nChart: ${lagna}`;
+      } else if (activeOrderType === "porondam") {
+        const p1 = `${document.getElementById("p1Name").value || "Partner 1"} (${document.getElementById("p1Gender").value}) - ${document.getElementById("p1Date").value} ${document.getElementById("p1Time").value}`;
+        const p2 = `${document.getElementById("p2Name").value || "Partner 2"} (${document.getElementById("p2Gender").value}) - ${document.getElementById("p2Date").value} ${document.getElementById("p2Time").value}`;
+        const score = lastPorondamData ? `${lastPorondamData.total_score}/20 (${lastPorondamData.mode_label})` : "Pending";
+        detailsBlock = `P1: ${p1}\nP2: ${p2}\nScore: ${score}`;
+      } else {
+        const d = document.getElementById("babyDate").value;
+        const t = document.getElementById("babyTime").value;
+        const c = document.getElementById("babyCity").selectedOptions[0].text;
+        const nak = babyData ? `${babyData.nakshatra.name_en} (Pada ${babyData.nakshatra.pada} — ${babyData.nakshatra.baby_letter})` : "Pending";
+        detailsBlock = `Baby Birth: ${d} at ${t}, ${c}\nNakshatra: ${nak}`;
+      }
+
+      const msg =
+        `Hello ${SITE_CONFIG.BRAND_NAME}! I'd like to order:\n\n` +
+        `*Order Ref:* ${activeOrderRef}\n` +
+        `*Service:* ${SERVICE_TITLES[activeOrderType]}\n` +
+        `*Amount:* LKR ${SITE_CONFIG.PRICES[activeOrderType].toLocaleString()}\n` +
+        `*Name:* ${custName}\n` +
+        `*Language:* ${lang}\n\n` +
+        `*Astrology Details:*\n${detailsBlock}\n\n` +
+        `*Questions/Notes:* ${notes}\n\n` +
+        `(Attaching my bank transfer / LankaQR slip now)`;
+
+      const url = `https://wa.me/${SITE_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
