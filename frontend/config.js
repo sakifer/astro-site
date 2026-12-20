@@ -1,7 +1,7 @@
 const SITE_CONFIG = {
   BRAND_NAME: "Lanka Jyothisha",
   // Leave this placeholder for now — you'll paste your live Render URL here in Step 3:
-  LIVE_API_URL: "https://your-backend-name.onrender.com",
+  LIVE_API_URL: "https://astro-site-api.onrender.com",
 
   // WhatsApp number in international format with NO + or spaces (e.g. 94771234567)
   WHATSAPP_NUMBER: "94763353556",
