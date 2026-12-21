@@ -1,3 +1,4 @@
 fastapi
 uvicorn
-swisseph-ffi
+swisseph-ffi; sys_platform == "win32"
+pysweph; sys_platform != "win32"

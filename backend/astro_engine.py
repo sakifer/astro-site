@@ -1,24 +1,30 @@
 import ctypes
 import sys
 from datetime import datetime
-from swisseph_ffi import (
-    SwissEph,
-    SE_GREG_CAL,
-    SE_SIDM_LAHIRI,
-    SEFLG_MOSEPH,
-    SEFLG_SIDEREAL,
-    SEFLG_SPEED,
-    SE_SUN,
-    SE_MOON,
-    SE_MERCURY,
-    SE_VENUS,
-    SE_MARS,
-    SE_JUPITER,
-    SE_SATURN,
-    SE_MEAN_NODE,
-)
 
-# Ensure Sinhala Unicode prints cleanly in Windows PowerShell
+# Auto-select native pysweph on Linux/Render, or swisseph-ffi on Windows
+try:
+    import swisseph as _swe
+    ACTIVE_ENGINE = "pysweph"
+except ImportError:
+    from swisseph_ffi import (
+        SwissEph,
+        SE_GREG_CAL,
+        SE_SIDM_LAHIRI,
+        SEFLG_MOSEPH,
+        SEFLG_SIDEREAL,
+        SEFLG_SPEED,
+        SE_SUN,
+        SE_MOON,
+        SE_MERCURY,
+        SE_VENUS,
+        SE_MARS,
+        SE_JUPITER,
+        SE_SATURN,
+        SE_MEAN_NODE,
+    )
+    ACTIVE_ENGINE = "swisseph-ffi"
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -37,7 +43,6 @@ RASI_LIST = [
     ("Meena", "මීන"),
 ]
 
-# 27 Nakshatras with (English, Sinhala, [Pada 1, Pada 2, Pada 3, Pada 4] starting sounds)
 NAKSHATRAS = [
     ("Ashwini", "අස්විද", ["චු (Chu)", "චෙ (Che)", "චො (Cho)", "ලා (La)"]),
     ("Bharani", "බෙරණ", ["ලි (Li)", "ලු (Lu)", "ලෙ (Le)", "ලො (Lo)"]),
@@ -68,15 +73,15 @@ NAKSHATRAS = [
     ("Revati", "රේවතී", ["දෙ (De)", "දො (Do)", "චා (Cha)", "චි (Chi)"]),
 ]
 
-PLANETS = [
-    ("Sun (රවි)", SE_SUN),
-    ("Moon (චන්ද්‍ර)", SE_MOON),
-    ("Mars (කුජ)", SE_MARS),
-    ("Mercury (බුධ)", SE_MERCURY),
-    ("Jupiter (ගුරු)", SE_JUPITER),
-    ("Venus (ශුක්‍ර)", SE_VENUS),
-    ("Saturn (ශනි)", SE_SATURN),
-    ("Rahu (රාහු)", SE_MEAN_NODE),
+PLANET_META = [
+    ("sun", "Sun (රවි)"),
+    ("moon", "Moon (චන්ද්‍ර)"),
+    ("mars", "Mars (කුජ)"),
+    ("mercury", "Mercury (බුධ)"),
+    ("jupiter", "Jupiter (ගුරු)"),
+    ("venus", "Venus (ශුක්‍ර)"),
+    ("saturn", "Saturn (ශනි)"),
+    ("rahu", "Rahu (රාහු)"),
 ]
 
 
@@ -84,10 +89,10 @@ def get_sri_lanka_utc_offset(year: int, month: int, day: int, hour: int, minute:
     """Returns exact historical Sri Lanka UTC offset, including 1996-2006 DST shifts."""
     dt = datetime(year, month, day, hour, minute)
     if datetime(1996, 5, 25, 0, 0) <= dt < datetime(1996, 10, 26, 0, 0):
-        return 6.5  # UTC+06:30
+        return 6.5
     if datetime(1996, 10, 26, 0, 0) <= dt < datetime(2006, 4, 15, 0, 0):
-        return 6.0  # UTC+06:00
-    return 5.5      # Standard SLST UTC+05:30
+        return 6.0
+    return 5.5
 
 
 def format_dms(deg_in_sign: float) -> str:
@@ -96,59 +101,96 @@ def format_dms(deg_in_sign: float) -> str:
     return f"{d:02d}° {m:02d}'"
 
 
-def calculate_kendara(year: int, month: int, day: int, hour: int, minute: int, lat: float, lon: float):
-    swe = SwissEph()
-    swe.swe_set_sid_mode(SE_SIDM_LAHIRI, 0.0, 0.0)
-
-    # Convert local Sri Lanka time to UT (Universal Time)
+def _compute_raw_positions(year: int, month: int, day: int, hour: int, minute: int, lat: float, lon: float):
     utc_offset = get_sri_lanka_utc_offset(year, month, day, hour, minute)
     ut_hour = (hour + minute / 60.0) - utc_offset
-    jd_ut = swe.swe_julday(year, month, day, ut_hour, SE_GREG_CAL)
 
+    if ACTIVE_ENGINE == "pysweph":
+        _swe.set_sid_mode(_swe.SIDM_LAHIRI, 0.0, 0.0)
+        jd_ut = _swe.julday(year, month, day, ut_hour, _swe.GREG_CAL)
+        flags = _swe.FLG_SIDEREAL | _swe.FLG_MOSEPH | _swe.FLG_SPEED
+
+        _, ascmc = _swe.houses_ex(jd_ut, lat, lon, b"W", flags)
+        lagna_lon = ascmc[0] % 360.0
+
+        id_map = {
+            "sun": _swe.SUN,
+            "moon": _swe.MOON,
+            "mars": _swe.MARS,
+            "mercury": _swe.MERCURY,
+            "jupiter": _swe.JUPITER,
+            "venus": _swe.VENUS,
+            "saturn": _swe.SATURN,
+            "rahu": _swe.MEAN_NODE,
+        }
+        raw_planets = {}
+        for key, pid in id_map.items():
+            xx = _swe.calc_ut(jd_ut, pid, flags)[0]
+            raw_planets[key] = (xx[0] % 360.0, xx[3])
+
+        return utc_offset, lagna_lon, raw_planets
+
+    # Fallback: swisseph-ffi (Windows local development)
+    swe = SwissEph()
+    swe.swe_set_sid_mode(SE_SIDM_LAHIRI, 0.0, 0.0)
+    jd_ut = swe.swe_julday(year, month, day, ut_hour, SE_GREG_CAL)
     flags = SEFLG_SIDEREAL | SEFLG_MOSEPH | SEFLG_SPEED
 
-    # Calculate Lagna (Ascendant)
     cusps = (ctypes.c_double * 13)()
     ascmc = (ctypes.c_double * 10)()
     try:
         swe.swe_houses_ex(jd_ut, flags, lat, lon, ord("W"), cusps, ascmc)
     except TypeError:
         swe.swe_houses_ex(jd_ut, flags, lat, lon, b"W", cusps, ascmc)
-
     lagna_lon = ascmc[0] % 360.0
+
+    id_map = {
+        "sun": SE_SUN,
+        "moon": SE_MOON,
+        "mars": SE_MARS,
+        "mercury": SE_MERCURY,
+        "jupiter": SE_JUPITER,
+        "venus": SE_VENUS,
+        "saturn": SE_SATURN,
+        "rahu": SE_MEAN_NODE,
+    }
+    xx = (ctypes.c_double * 6)()
+    serr = ctypes.create_string_buffer(256)
+    raw_planets = {}
+    for key, pid in id_map.items():
+        swe.swe_calc_ut(jd_ut, pid, flags, xx, serr)
+        raw_planets[key] = (xx[0] % 360.0, xx[3])
+
+    return utc_offset, lagna_lon, raw_planets
+
+
+def get_exact_moon_longitude(year: int, month: int, day: int, hour: int, minute: int) -> float:
+    _, _, raw_planets = _compute_raw_positions(year, month, day, hour, minute, 6.9271, 79.8612)
+    return raw_planets["moon"][0]
+
+
+def calculate_kendara(year: int, month: int, day: int, hour: int, minute: int, lat: float, lon: float):
+    utc_offset, lagna_lon, raw_planets = _compute_raw_positions(year, month, day, hour, minute, lat, lon)
     lagna_sign = int(lagna_lon // 30)
     lagna_navamsa = int(lagna_lon / (30.0 / 9.0)) % 12
 
-    # Calculate Planets
-    xx = (ctypes.c_double * 6)()
-    serr = ctypes.create_string_buffer(256)
     planet_positions = []
-    moon_lon = 0.0
-    rahu_lon = 0.0
-
-    for name, planet_id in PLANETS:
-        swe.swe_calc_ut(jd_ut, planet_id, flags, xx, serr)
-        p_lon = xx[0] % 360.0
-        speed = xx[3]
-        if planet_id == SE_MOON:
-            moon_lon = p_lon
-        if planet_id == SE_MEAN_NODE:
-            rahu_lon = p_lon
-
+    for key, label in PLANET_META:
+        p_lon, speed = raw_planets[key]
         rasi_idx = int(p_lon // 30)
         nav_idx = int(p_lon / (30.0 / 9.0)) % 12
         house_num = ((rasi_idx - lagna_sign) % 12) + 1
-        retro = " (R)" if speed < 0 and planet_id not in (SE_SUN, SE_MOON, SE_MEAN_NODE) else ""
+        retro = " (R)" if speed < 0 and key not in ("sun", "moon", "rahu") else ""
 
         planet_positions.append({
-            "name": name + retro,
+            "name": label + retro,
             "rasi": RASI_LIST[rasi_idx],
             "degree": format_dms(p_lon % 30),
             "house": house_num,
             "navamsa": RASI_LIST[nav_idx],
         })
 
-    # Ketu is always exactly 180 degrees opposite Rahu
+    rahu_lon = raw_planets["rahu"][0]
     ketu_lon = (rahu_lon + 180.0) % 360.0
     ketu_rasi = int(ketu_lon // 30)
     ketu_nav = int(ketu_lon / (30.0 / 9.0)) % 12
@@ -160,7 +202,7 @@ def calculate_kendara(year: int, month: int, day: int, hour: int, minute: int, l
         "navamsa": RASI_LIST[ketu_nav],
     })
 
-    # Nakshatra & Pada from Moon's sidereal longitude
+    moon_lon = raw_planets["moon"][0]
     nak_span = 360.0 / 27.0
     nak_idx = int(moon_lon / nak_span) % 27
     pada = int((moon_lon % nak_span) / (nak_span / 4.0)) + 1
@@ -185,21 +227,5 @@ def calculate_kendara(year: int, month: int, day: int, hour: int, minute: int, l
 
 
 if __name__ == "__main__":
-    # --- TEST BIRTH DETAILS (Edit these to test a real Sri Lankan horoscope!) ---
-    YEAR, MONTH, DAY = 1995, 5, 15
-    HOUR, MINUTE = 8, 30            # 24-hour format (e.g., 14, 15 for 2:15 PM)
-    LAT, LON = 6.9271, 79.8612      # Colombo coordinates
-
-    chart = calculate_kendara(YEAR, MONTH, DAY, HOUR, MINUTE, LAT, LON)
-
-    print("=" * 65)
-    print(f"Birth: {YEAR}-{MONTH:02d}-{DAY:02d} {HOUR:02d}:{MINUTE:02d} (UTC+{chart['utc_offset']})")
-    print(f"Lagna (ලග්නය): {chart['lagna']['rasi'][0]} / {chart['lagna']['rasi'][1]} ({chart['lagna']['degree']})")
-    print(f"Lagna Navamsa:  {chart['lagna']['navamsa'][0]} / {chart['lagna']['navamsa'][1]}")
-    print(f"Nakshatra:      {chart['nakshatra']['name_en']} ({chart['nakshatra']['name_si']}) - Pada {chart['nakshatra']['pada']}")
-    print(f"Baby Letter:    {chart['nakshatra']['baby_letter']}")
-    print("=" * 65)
-    print(f"{'Planet':<20} | {'Rasi (D-1)':<14} | {'Deg':<8} | {'House':<5} | {'Navamsa (D-9)'}")
-    print("-" * 65)
-    for p in chart["planets"]:
-        print(f"{p['name']:<20} | {p['rasi'][0]:<14} | {p['degree']:<8} | {p['house']:<5} | {p['navamsa'][0]}")
+    chart = calculate_kendara(1995, 5, 15, 8, 30, 6.9271, 79.8612)
+    print(f"Engine: {ACTIVE_ENGINE} | Lagna: {chart['lagna']['rasi'][0]} {chart['lagna']['degree']} | Nakshatra: {chart['nakshatra']['name_en']}")

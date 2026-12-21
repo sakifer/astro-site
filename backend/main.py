@@ -1,7 +1,8 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from astro_engine import calculate_kendara, RASI_LIST
+from astro_engine import calculate_kendara, RASI_LIST, ACTIVE_ENGINE
 from porondam_engine import calculate_porondam
 from dasha_baby_engine import (
     calculate_vimshottari_dasha,
@@ -18,6 +19,16 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    return JSONResponse(
+        status_code=500,
+        content={"error": str(exc), "engine": ACTIVE_ENGINE},
+        headers={"Access-Control-Allow-Origin": "*"},
+    )
+
 
 SHORT_LABELS = {
     "Sun": ("Su", "ර"),
@@ -59,7 +70,7 @@ class GanaRequest(BaseModel):
 
 @app.get("/")
 def health_check():
-    return {"status": "Inclusive Sri Lankan Astrology API is running"}
+    return {"status": "Inclusive Sri Lankan Astrology API is running", "engine": ACTIVE_ENGINE}
 
 
 @app.post("/api/kendara")

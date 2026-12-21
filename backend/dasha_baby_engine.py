@@ -1,15 +1,6 @@
-import ctypes
 from datetime import datetime, timedelta
-from swisseph_ffi import (
-    SwissEph,
-    SE_GREG_CAL,
-    SE_SIDM_LAHIRI,
-    SEFLG_MOSEPH,
-    SEFLG_SIDEREAL,
-    SEFLG_SPEED,
-    SE_MOON,
-)
-from astro_engine import get_sri_lanka_utc_offset, calculate_kendara, NAKSHATRAS
+from astro_engine import calculate_kendara, get_exact_moon_longitude
+
 
 # Vimshottari 120-year sequence: (English, Sinhala, Years)
 DASHA_SEQUENCE = [
@@ -124,17 +115,7 @@ STARTER_BABY_NAMES = [
 ]
 
 
-def _get_exact_moon_longitude(year: int, month: int, day: int, hour: int, minute: int) -> float:
-    swe = SwissEph()
-    swe.swe_set_sid_mode(SE_SIDM_LAHIRI, 0.0, 0.0)
-    utc_offset = get_sri_lanka_utc_offset(year, month, day, hour, minute)
-    ut_hour = (hour + minute / 60.0) - utc_offset
-    jd_ut = swe.swe_julday(year, month, day, ut_hour, SE_GREG_CAL)
 
-    xx = (ctypes.c_double * 6)()
-    serr = ctypes.create_string_buffer(256)
-    swe.swe_calc_ut(jd_ut, SE_MOON, SEFLG_SIDEREAL | SEFLG_MOSEPH | SEFLG_SPEED, xx, serr)
-    return xx[0] % 360.0
 
 
 def _format_ymd(total_years: float) -> str:
@@ -147,7 +128,7 @@ def _format_ymd(total_years: float) -> str:
 
 def calculate_vimshottari_dasha(year: int, month: int, day: int, hour: int, minute: int) -> dict:
     """Calculates exact birth Dasha balance, current active Dasha, and full 120-year timeline."""
-    moon_lon = _get_exact_moon_longitude(year, month, day, hour, minute)
+    moon_lon = get_exact_moon_longitude(year, month, day, hour, minute)
     nak_span = 360.0 / 27.0
     nak_idx = int(moon_lon / nak_span) % 27
     elapsed_frac = (moon_lon % nak_span) / nak_span
