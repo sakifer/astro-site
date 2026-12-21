@@ -14,8 +14,8 @@ const SITE_CONFIG = {
 
   // Service prices in LKR
   PRICES: {
-    kendara: 1500,
-    porondam: 2000,
-    baby: 1500,
+    kendara: 500,
+    porondam: 600,
+    baby: 500,
   },
 };
